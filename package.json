@@ -1,0 +1,58 @@
+{
+  "name": "webling-mcp",
+  "version": "0.3.0",
+  "description": "MCP server for Webling (webling.ch / webling.eu) association management – query members, groups, invoices and more from Claude and other MCP clients.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "webling",
+    "verein",
+    "association",
+    "membership",
+    "claude"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nikdro/webling-mcp-server.git"
+  },
+  "homepage": "https://github.com/Nikdro/webling-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/Nikdro/webling-mcp-server/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "bin": {
+    "webling-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "start": "node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
